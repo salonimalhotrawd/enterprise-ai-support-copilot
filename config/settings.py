@@ -91,6 +91,34 @@ class RAGConfig(BaseModel):
     chunk_overlap: int = Field(ge=0)
 
     retrieval_k: int = Field(gt=0)
+    
+
+# ==================================================
+# RETRIEVER CONFIGURATION
+# ==================================================
+
+class RetrieverConfig(BaseModel):
+    """Configuration for semantic and hybrid retrieval."""
+
+    type: Literal[
+        "similarity",
+        "similarity_score_threshold",
+        "hybrid"
+    ]
+
+    top_k: int = Field(gt=0)
+
+    candidate_k: int = Field(gt=0)
+
+    rrf_k: int = Field(gt=0)
+
+    semantic_weight: float = Field(ge=0)
+
+    bm25_weight: float = Field(ge=0)
+    
+    max_semantic_distance: float = Field(gt=0)
+
+    min_bm25_score: float = Field(ge=0)
 
 
 # ==================================================
@@ -145,9 +173,11 @@ class AppConfig(BaseModel):
     embeddings: EmbeddingConfig
 
     rag: RAGConfig
+    
+    retriever: RetrieverConfig
 
     vector_store: VectorStoreConfig
-
+    
     database: DatabaseConfig
 
     application: ApplicationConfig

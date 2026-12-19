@@ -1,0 +1,31 @@
+Title: Printer Setup and Troubleshooting
+Category: Hardware
+Last updated: 2026-11-01
+
+Overview:
+Office printers are shared network printers. Print jobs are released at the printer using your employee badge, so you must be in the office to collect them.
+
+Adding a printer to your laptop:
+1. Open Settings, then Printers and Scanners.
+2. Click "Add device" and wait for the list to load.
+3. Choose the printer matching the label on the machine (for example "PRN-FL3-01").
+4. Wait for the driver to install, then print a test page.
+
+If printing fails:
+1. Check the printer shows "Ready" and has paper and toner.
+2. Open the print queue and cancel any stuck jobs.
+3. Remove the printer and add it again.
+4. Confirm you are on Corp-WiFi or the office network. Printing does not work over the VPN from home.
+
+Badge release problems:
+If the printer does not recognize your badge, try tapping again slowly. If it still fails, your badge may need to be re-registered by IT.
+
+Paper jams and toner:
+Open the side panel and remove paper gently as shown on the printer screen. Toner replacement is done by Facilities, not IT. Report empty toner to Facilities.
+
+When to raise a ticket:
+- The printer is not found when adding a device.
+- The badge is not recognized after several tries.
+- Error codes remain after restarting the printer.
+
+For assistance, contact the IT Helpdesk.

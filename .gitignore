@@ -237,14 +237,25 @@ myenv/
 
 # ChromaDB vector database
 chroma_db/
+chroma_db_backup/
 
 # SQLite database files
 *.db
 *.sqlite
 *.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
 
 # Generated logs
 logs/
 
 # Streamlit secrets
 .streamlit/secrets.toml
+
+
+# Private keys and certificates
+*.pem
+*.key
+*.pfx
+*.p12

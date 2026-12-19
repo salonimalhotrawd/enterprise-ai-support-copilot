@@ -1,0 +1,24 @@
+Title: VPN Troubleshooting Guide
+Category: Network
+Last updated: 2026-11-01
+
+Overview:
+Employees working remotely must connect through the corporate VPN to access internal applications, file shares and the ticketing portal. The supported client is GlobalProtect.
+
+If the VPN connection fails, try these steps in order:
+1. Check your internet connection by opening any public website.
+2. Verify your VPN credentials. Use your corporate email and current password. If you changed your password recently, sign in again.
+3. Restart the VPN client and try again.
+4. Check whether MFA authentication succeeds. Approve the request in your authenticator app within 60 seconds.
+5. Restart your laptop and reconnect.
+
+Common errors:
+- "Authentication failed": your password is wrong or expired. Reset it using the Password Reset Policy.
+- "Gateway not reachable": your home network may be blocking VPN traffic. Try a mobile hotspot.
+- "Connected but cannot open internal sites": disconnect, wait 10 seconds and reconnect.
+- Frequent disconnects: switch from Wi-Fi to a wired connection if possible, or move closer to your router.
+
+When to raise a ticket:
+If the issue persists after all 5 steps, the IT Helpdesk should create a ticket under the category "Network". Include the exact error message and the time of failure in the description.
+
+For assistance, contact the IT Helpdesk.

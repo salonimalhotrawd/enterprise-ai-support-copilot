@@ -1,0 +1,29 @@
+Title: Remote Work Security Guidelines
+Category: Security
+Last updated: 2026-11-01
+
+Overview:
+Employees working remotely must follow these rules to protect company data.
+
+Required practices:
+1. Connect to the corporate VPN before opening any internal application or file.
+2. Use only company-managed laptops for work. Do not use personal computers for company data.
+3. Lock your screen whenever you step away (Windows key + L).
+4. Do not use public Wi-Fi without the VPN turned on.
+5. Do not share your password or MFA codes with anyone, including colleagues and people claiming to be from IT. The IT Helpdesk will never ask for your password.
+
+Data handling:
+- Do not copy company files to personal email, personal cloud storage or USB drives.
+- Use the approved company file share for sharing documents.
+- Do not discuss confidential information in public places or on unsecured video calls.
+
+Security incidents:
+Report immediately if you notice any of these:
+- A lost or stolen laptop or phone with the MFA app.
+- A phishing email you opened or clicked.
+- An unexpected MFA request or password-change notice.
+- Malware warnings on your laptop.
+
+Report incidents to the IT Helpdesk with category "Security" and priority "Critical". Do not wait until the next working day.
+
+For assistance, contact the IT Helpdesk.

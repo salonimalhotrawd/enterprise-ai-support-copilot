@@ -1,0 +1,28 @@
+Title: Wi-Fi Connectivity Troubleshooting
+Category: Network
+Last updated: 2026-11-01
+
+Overview:
+Office Wi-Fi uses two networks. "Corp-WiFi" is for company laptops and needs your corporate login. "Guest-WiFi" is for visitors and personal devices and has no access to internal systems.
+
+If your laptop cannot connect to Corp-WiFi:
+1. Turn Wi-Fi off and on again from the taskbar.
+2. Make sure Airplane mode is off.
+3. Select "Corp-WiFi" and re-enter your corporate email and password.
+4. Click "Forget this network", then reconnect from scratch.
+5. Restart your laptop.
+
+If you are connected but the internet is slow or drops:
+- Move closer to an access point. Meeting rooms and the cafeteria have weaker coverage.
+- Disconnect extra devices from Corp-WiFi, since each employee is limited to 3 devices.
+- Close video streaming and large downloads, then test again.
+
+If the problem is only at home:
+Restart your home router, then connect to the VPN. Home Wi-Fi problems are outside IT control, but the Helpdesk can confirm your laptop is working.
+
+When to raise a ticket:
+- Corp-WiFi rejects valid credentials after step 5.
+- Wi-Fi is down for a whole floor or area (report the location).
+- Your laptop does not show any Wi-Fi networks at all.
+
+For assistance, contact the IT Helpdesk.

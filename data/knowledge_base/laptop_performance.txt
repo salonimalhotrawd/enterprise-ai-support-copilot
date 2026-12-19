@@ -1,0 +1,31 @@
+Title: Slow Laptop and Hardware Issues
+Category: Hardware
+Last updated: 2026-11-01
+
+Overview:
+Company laptops are replaced on a 4-year cycle. Most slowness can be fixed without IT help.
+
+If your laptop is slow:
+1. Save your work and restart the laptop. Restart at least once a week, because shutdown and sleep do not clear memory fully.
+2. Open Task Manager and check which application uses the most CPU or memory. Close it if it is not needed.
+3. Close extra browser tabs and unused applications.
+4. Make sure at least 15 percent of disk space is free. Delete old downloads and empty the Recycle Bin.
+5. Install pending Windows updates and restart.
+
+Battery and charging:
+- Use only the charger supplied with the laptop.
+- If the battery drains in under 2 hours, reduce screen brightness and close background applications.
+- Swollen battery, burning smell or excess heat: stop using the laptop immediately and contact the IT Helpdesk.
+
+Screen, keyboard and ports:
+Physical damage (cracked screen, broken keys, faulty USB port) cannot be fixed by the user. IT will arrange a repair or replacement.
+
+Lost or stolen laptop:
+Report immediately to the IT Helpdesk with category "Security". IT will lock the device and disable your access.
+
+When to raise a ticket:
+- Slowness continues after all 5 steps.
+- Any physical damage or battery fault.
+- Frequent blue screens or unexpected shutdowns.
+
+For assistance, contact the IT Helpdesk.

@@ -1,0 +1,28 @@
+Title: Software Installation Policy
+Category: Software
+Last updated: 2026-11-01
+
+Overview:
+Employees must request approval before installing new software on company laptops. Employees do not have administrator access on company-managed devices, so installation is always performed or authorized by IT.
+
+Standard request process:
+1. Check the Approved Software Catalog in the Company Software Portal. Approved items can be installed with one click and need no ticket.
+2. If the software is not in the catalog, raise a software request through the IT Helpdesk.
+3. Include the software name, version, business reason and your manager's name.
+4. Your manager approves the request.
+5. IT performs a security review and installs the software remotely. This usually takes 2 to 3 working days.
+
+Not allowed:
+- Personal software, games and streaming apps.
+- Cracked, pirated or unlicensed software.
+- Browser extensions that read page data, unless approved by IT Security.
+
+Licensing:
+Paid software needs a valid license. IT will confirm cost and license availability during the security review.
+
+When to raise a ticket:
+- The software is missing from the catalog.
+- A one-click installation fails or is stuck.
+- A previously installed application needs an update that requires administrator access.
+
+For installation assistance, contact the IT Helpdesk.

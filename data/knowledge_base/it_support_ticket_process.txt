@@ -1,0 +1,29 @@
+Title: IT Support Ticket Process
+Category: General
+Last updated: 2026-11-01
+
+Overview:
+If a self-service article does not solve your problem, raise a ticket with the IT Helpdesk. Every ticket gets a unique ID in the format TKT-1001.
+
+Information needed to raise a ticket:
+- Your employee ID.
+- Category: Network, Account, Email, Hardware, Software or Security.
+- A clear description including the exact error message and when it started.
+- Priority: Low, Medium, High or Critical.
+
+Priority and response times:
+- Critical: you cannot work at all, or a security incident. Response within 1 hour.
+- High: a major function is broken with no workaround. Response within 4 hours.
+- Medium: the issue is annoying but a workaround exists. Response within 1 working day.
+- Low: general requests and questions. Response within 3 working days.
+
+Ticket status values:
+Open, In Progress, Waiting for User, Resolved and Closed. A Resolved ticket closes automatically after 3 days if you do not reply.
+
+Duplicate tickets:
+Do not raise a new ticket for the same problem. If you already have an open ticket in the same category, check its status first and add new details to it.
+
+Checking a ticket:
+Ask for your ticket ID or your employee ID to see your open tickets and their current status.
+
+For assistance, contact the IT Helpdesk.

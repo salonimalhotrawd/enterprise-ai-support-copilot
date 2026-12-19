@@ -1,0 +1,33 @@
+Title: MFA Reset and Setup Guide
+Category: Account
+Last updated: 2026-11-01
+
+Overview:
+Multi-factor authentication (MFA) is mandatory for all corporate accounts. After your password, you approve a sign-in request in the Microsoft Authenticator app on your phone.
+
+First-time setup:
+1. Install Microsoft Authenticator on your phone.
+2. Sign in to the Company Identity Portal from your laptop.
+3. Open "Security Info" and click "Add method".
+4. Choose "Authenticator app" and scan the QR code.
+5. Approve the test request to finish.
+
+MFA request not arriving:
+1. Check your phone has internet access and notifications are enabled for the Authenticator app.
+2. Open the Authenticator app manually and look for pending requests.
+3. Use the 6-digit code shown in the app instead, if the portal offers "Use a verification code".
+4. Check that your phone date and time are set to automatic.
+
+New or lost phone:
+- If your old phone still works, add the new phone in Security Info before giving up the old one.
+- If the old phone is lost, broken or wiped, you cannot reset MFA yourself. The IT Helpdesk must verify your identity first, usually with your manager's confirmation, and then reset your MFA.
+
+Security reminder:
+Never approve an MFA request you did not start. Report it to the IT Helpdesk immediately under "Security".
+
+When to raise a ticket:
+- Lost, stolen or replaced phone with no access to the old one.
+- Repeated MFA failures after steps 1 to 4.
+- Unexpected MFA requests you did not trigger.
+
+For assistance, contact the IT Helpdesk.

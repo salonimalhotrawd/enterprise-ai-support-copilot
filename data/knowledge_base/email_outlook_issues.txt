@@ -1,0 +1,31 @@
+Title: Email and Outlook Troubleshooting
+Category: Email
+Last updated: 2026-11-01
+
+Overview:
+Corporate email is delivered through Outlook on the desktop, the web (Outlook Web) and the mobile app. Each mailbox has a 50 GB limit.
+
+Outlook will not open or is stuck on "Loading Profile":
+1. Close Outlook completely from Task Manager.
+2. Start Outlook again.
+3. If it still fails, open Outlook in safe mode by holding the Ctrl key while launching it.
+4. Check whether Outlook Web works. If it does, your mailbox is fine and the problem is only on your laptop.
+
+Not receiving or not sending emails:
+- Check you are connected to the internet or VPN.
+- Look in the Junk and Clutter folders.
+- Confirm your mailbox is not full. Delete large attachments and empty Deleted Items.
+- Messages stuck in the Outbox usually mean an attachment above 25 MB. Share large files through the company file share link instead.
+
+Repeated password prompts:
+Your password may have changed or expired. Reset it through the Company Identity Portal, then sign in to Outlook again.
+
+Phishing and suspicious email:
+Do not click links or open attachments. Use the "Report Phishing" button in Outlook, and raise a ticket under "Security" if you already clicked.
+
+When to raise a ticket:
+- Outlook Web also fails to open your mailbox.
+- Your mailbox is full and you cannot free space.
+- You clicked a suspicious link or shared your password.
+
+For assistance, contact the IT Helpdesk.
