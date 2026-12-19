@@ -227,6 +227,9 @@ def _ticket_followup(question: str) -> bool:
     if _recent_creation_request(question) or _category_followup(question):
         return True
     text = " ".join(question.casefold().strip(" ?.!").split())
+    # Recognize requests to show the full ticket again.
+    text = re.sub(r"\b(?:full|complete) (?=(?:ticket )?details\b)", "", text)
+    text = re.sub(r" again(?= please$|$)", "", text)
     # Treat "current status" and "latest priority" like the corresponding
     # field names. Keep the original message intact for ID and ownership checks.
     text = re.sub(
