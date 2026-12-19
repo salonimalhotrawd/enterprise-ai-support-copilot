@@ -180,9 +180,60 @@ def _has_invalid_ticket_id(question: str) -> bool:
     return token.isupper() and token.isalpha() and len(token) >= 5
 
 
+def _creation_receipt_number(history: list) -> str | None:
+    """Read the ID from the latest successful creation in this chat."""
+    for message in reversed(history):
+        content = message.get("content")
+        if message.get("role") != "assistant" or not isinstance(content, str):
+            continue
+        if content.startswith("Your IT support ticket has been created successfully!"):
+            row = re.search(
+                r"(?im)^\| *Ticket Number *\| *(TKT-[A-Z0-9]{8}) *\|", content
+            )
+            return row.group(1).upper() if row else None
+    return None
+
+
+def _recent_creation_request(question: str) -> bool:
+    """Match explicit references to a newly created ticket."""
+    text = " ".join(question.casefold().strip(" ?.!").split())
+    return bool(
+        re.fullmatch(
+            r"(?:(?:can|could|would) you )?(?:please )?"
+            r"(?:(?:show|tell|check|get)(?: me)? |what(?: is|'s|’s) )?"
+            r"(?:(?:the )?(?:current )?(?:status|priority|description|category|subject|details) (?:of|for) )?"
+            r"(?:my |the )?(?:(?:most )?recently (?:created|raised|submitted) (?:support )?ticket"
+            r"|(?:support )?ticket (?:that )?i just (?:created|raised|submitted))",
+            text,
+        )
+    )
+
+
+def _category_followup(question: str) -> bool:
+    """Recognize category questions that refer to the active ticket."""
+    text = " ".join(question.casefold().strip(" ?.!").split())
+    return bool(
+        re.fullmatch(
+            r"(?:please )?(?:which|what) category "
+            r"(?:does (?:it|this ticket|that ticket|the ticket) (?:belong to|fall under|fall into)"
+            r"|is (?:it|this ticket|that ticket|the ticket) in)(?: please)?",
+            text,
+        )
+    )
+
+
 def _ticket_followup(question: str) -> bool:
     """Only unambiguous references may reuse a previous ticket number."""
+    if _recent_creation_request(question) or _category_followup(question):
+        return True
     text = " ".join(question.casefold().strip(" ?.!").split())
+    # Treat "current status" and "latest priority" like the corresponding
+    # field names. Keep the original message intact for ID and ownership checks.
+    text = re.sub(
+        r"\b(?:current|latest) (?=status\b|priority\b|category\b|description\b|subject\b|details\b)",
+        "",
+        text,
+    )
     return bool(
         re.fullmatch(
             r"(?:please )?(?:(?:can|could|would) you )?"
@@ -427,7 +478,11 @@ def create_intent_classification_node(
         if re.match(creation_pattern, question, re.IGNORECASE):
             return {"intent": "create_ticket"}
 
-        if _ticket_followup(question) and "ticket" in question.lower():
+        if _ticket_followup(question) and (
+            "ticket" in question.lower()
+            or _category_followup(question)
+            or re.search(r"\bits\b", question, re.I)
+        ):
             return {"intent": "lookup_ticket"}
         if re.search(r"\btickets?\b", question, re.I) and not _TICKET_ID.search(
             question
@@ -1292,9 +1347,30 @@ def lookup_ticket_node(
             ),
             "sources": [],
         }
+    elif _recent_creation_request(question):
+        ticket_number = _creation_receipt_number(
+            state.get("conversation_history") or []
+        )
     elif _ticket_followup(question):
-        # Never use an example ID from a validation message as a lookup target.
-        for message in reversed(state.get("conversation_history") or []):
+        history = state.get("conversation_history") or []
+        # A clarification may include a sample ID. Never use that ID for lookup.
+        if (
+            len(history) >= 2
+            and history[-1].get("role") == "assistant"
+            and str(history[-1].get("content")).startswith(
+                "Please share your support ticket number"
+            )
+            and history[-2].get("role") == "user"
+            and _recent_creation_request(str(history[-2].get("content")))
+        ):
+            ticket_number = _creation_receipt_number(history[:-2])
+            if not ticket_number:
+                return {
+                    "answer": "Please share your support ticket number.",
+                    "sources": [],
+                }
+            history = []
+        for message in reversed(history):
             content = message.get("content")
             if not isinstance(content, str) or not content.strip():
                 continue
@@ -1315,7 +1391,7 @@ def lookup_ticket_node(
                 ticket_number = matches.pop()
                 break
         else:
-            previous = state.get("ticket_number")
+            previous = ticket_number or state.get("ticket_number")
             if isinstance(previous, str) and _TICKET_ID.fullmatch(previous):
                 ticket_number = previous.upper()
 
@@ -1387,7 +1463,9 @@ def lookup_ticket_node(
         # ------------------------------------------
 
         # Answer only the requested field for a short ticket follow-up.
-        field = re.search(r"\b(priority|status|description|subject|category)\b", question, re.I)
+        field = re.search(
+            r"\b(priority|status|description|subject|category)\b", question, re.I
+        )
         if field and _ticket_followup(question):
             key = field.group(1).lower()
             value = _markdown_table_cell(ticket.get(key))
